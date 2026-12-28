@@ -1,0 +1,8 @@
+{
+  "name": "Jetpack Rise",
+  "description": "A 3D jetpack flight simulator with upgradable engines, sky worlds, daily missions, rebirth multipliers, cloud saves, and global leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

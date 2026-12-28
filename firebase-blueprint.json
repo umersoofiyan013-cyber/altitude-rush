@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "PlayerSave": {
+      "title": "PlayerSave",
+      "description": "Private player game progress, currency, unlocked jetpacks, missions, and streak state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Sanitized pilot display name.",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 _\\-]+$"
+        },
+        "cash": {
+          "type": "number",
+          "description": "Current spendable cash."
+        },
+        "totalMoneyEarned": {
+          "type": "number",
+          "description": "Lifetime earned cash."
+        },
+        "bestAltitude": {
+          "type": "number",
+          "description": "Highest altitude reached in meters."
+        },
+        "totalFlights": {
+          "type": "number",
+          "description": "Total completed flights."
+        },
+        "rebirths": {
+          "type": "number",
+          "description": "Total rebirth count."
+        },
+        "equippedJetpackId": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "rookie",
+            "sky_scout",
+            "nova_boost",
+            "cosmic_pro",
+            "thunder_jet",
+            "dragon_engine",
+            "galaxy_wings",
+            "infinite_reactor",
+            "phoenix_ascend",
+            "void_strider",
+            "celestial_crown"
+          ]
+        },
+        "ownedJetpacks": {
+          "type": "array",
+          "description": "List of owned jetpack IDs (max 16)."
+        },
+        "equippedSuitId": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "standard",
+            "starlight_gold",
+            "cosmic_prism",
+            "celestial_halo"
+          ]
+        },
+        "selectedZoneId": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "blue_sky",
+            "cloud_kingdom",
+            "sunset_zone",
+            "space",
+            "galaxy"
+          ]
+        },
+        "claimedMilestones": {
+          "type": "array",
+          "description": "Altitude milestones already rewarded (max 16)."
+        },
+        "dailyStreak": {
+          "type": "number",
+          "description": "Current daily reward streak day (0-7)."
+        },
+        "lastDailyClaimDate": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Last UTC YYYY-MM-DD claimed or empty string."
+        },
+        "dailyMissionDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "missions": {
+          "type": "object",
+          "description": "Daily mission progress and claim flags."
+        },
+        "soundMuted": {
+          "type": "boolean"
+        },
+        "musicMuted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "cash",
+        "totalMoneyEarned",
+        "bestAltitude",
+        "totalFlights",
+        "rebirths",
+        "equippedJetpackId",
+        "ownedJetpacks",
+        "equippedSuitId",
+        "selectedZoneId",
+        "claimedMilestones",
+        "dailyStreak",
+        "lastDailyClaimDate",
+        "dailyMissionDate",
+        "missions",
+        "soundMuted",
+        "musicMuted",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII ranking stats for global leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 _\\-]+$"
+        },
+        "bestAltitude": {
+          "type": "number"
+        },
+        "totalMoneyEarned": {
+          "type": "number"
+        },
+        "totalFlights": {
+          "type": "number"
+        },
+        "rebirths": {
+          "type": "number"
+        },
+        "equippedJetpack": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "rookie",
+            "sky_scout",
+            "nova_boost",
+            "cosmic_pro",
+            "thunder_jet",
+            "dragon_engine",
+            "galaxy_wings",
+            "infinite_reactor",
+            "phoenix_ascend",
+            "void_strider",
+            "celestial_crown"
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bestAltitude",
+        "totalMoneyEarned",
+        "totalFlights",
+        "rebirths",
+        "equippedJetpack",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": {
+        "$ref": "PlayerSave"
+      },
+      "description": "Private save document owned exclusively by the signed-in player."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "LeaderboardEntry"
+      },
+      "description": "Public non-PII global leaderboard entry writable only by the owner."
+    }
+  }
+}

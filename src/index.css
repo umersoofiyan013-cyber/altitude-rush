@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --surface-base: rgba(8, 13, 24, 0.86);
+    --surface-strong: rgba(7, 11, 21, 0.94);
+    --surface-elevated: rgba(16, 24, 42, 0.88);
+    --hairline: rgba(255, 255, 255, 0.11);
+    --hairline-strong: rgba(255, 255, 255, 0.18);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #070d18;
+    color: #f8fafc;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-surface {
+  background: linear-gradient(180deg, rgba(16, 25, 44, 0.82) 0%, rgba(8, 13, 24, 0.88) 100%);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(2, 6, 23, 0.34);
+}
+
+.hud-surface-strong {
+  background: linear-gradient(180deg, rgba(14, 21, 38, 0.95) 0%, rgba(7, 11, 21, 0.97) 100%);
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px rgba(2, 6, 23, 0.58);
+}
+
+.hud-drawer {
+  background: linear-gradient(180deg, rgba(12, 19, 34, 0.96) 0%, rgba(6, 10, 20, 0.98) 100%);
+  border-color: var(--hairline-strong);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    -18px 0 48px rgba(2, 6, 23, 0.52);
+}
+
+.btn-cta-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #090d16;
+  border: 1px solid rgba(254, 243, 199, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 28px rgba(245, 158, 11, 0.32);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-cta-amber:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 16px 34px rgba(245, 158, 11, 0.4);
+}
+
+.btn-cta-amber:active {
+  transform: scale(0.97);
+}
+
+.btn-cta-emerald {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #059669 100%);
+  color: #052e1c;
+  border: 1px solid rgba(209, 250, 229, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 20px rgba(16, 185, 129, 0.25);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-cta-emerald:hover {
+  filter: brightness(1.06);
+}
+
+.btn-cta-emerald:active {
+  transform: scale(0.97);
+}
+
+.btn-cta-sky {
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 65%, #0284c7 100%);
+  color: #082f49;
+  border: 1px solid rgba(224, 242, 254, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-cta-sky:hover {
+  filter: brightness(1.07);
+}
+
+.btn-cta-sky:active {
+  transform: scale(0.97);
+}
+
+@keyframes milestonePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.02);
+  }
+  20% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.97);
+  }
+}
+
+.animate-milestone {
+  animation: milestonePop 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zonePopup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -26px) scale(0.76);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 2px) scale(1.06);
+  }
+  20% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.95);
+  }
+}
+
+.animate-zone-popup {
+  animation: zonePopup 3.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel {
+  animation: panelEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerEnterRight {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer {
+  animation: drawerEnterRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-milestone,
+  .animate-zone-popup,
+  .animate-panel,
+  .animate-drawer {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbar inside modals & hangar drawer */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}

@@ -1,0 +1,246 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidJetpackId(id) {
+      return id is string && id.size() <= 32 && id in [
+        'rookie',
+        'sky_scout',
+        'nova_boost',
+        'cosmic_pro',
+        'thunder_jet',
+        'dragon_engine',
+        'galaxy_wings',
+        'infinite_reactor',
+        'phoenix_ascend',
+        'void_strider',
+        'celestial_crown'
+      ];
+    }
+
+    function isValidSuitId(id) {
+      return id is string && id.size() <= 32 && id in [
+        'standard',
+        'starlight_gold',
+        'cosmic_prism',
+        'celestial_halo'
+      ];
+    }
+
+    function isValidZoneId(id) {
+      return id is string && id.size() <= 32 && id in [
+        'blue_sky',
+        'cloud_kingdom',
+        'sunset_zone',
+        'space',
+        'galaxy'
+      ];
+    }
+
+    function isValidMissionEntry(m, maxTarget) {
+      return m is map
+        && m.keys().hasAll(['progress', 'claimed'])
+        && m.keys().hasOnly(['progress', 'claimed'])
+        && m.progress is number
+        && m.progress >= 0
+        && m.progress <= maxTarget
+        && m.claimed is bool;
+    }
+
+    function isValidMissionsMap(missions) {
+      return missions is map
+        && missions.keys().hasAll(['fly_500', 'collect_10', 'earn_2000'])
+        && missions.keys().hasOnly(['fly_500', 'collect_10', 'earn_2000'])
+        && isValidMissionEntry(missions.fly_500, 500)
+        && isValidMissionEntry(missions.collect_10, 10)
+        && isValidMissionEntry(missions.earn_2000, 2000);
+    }
+
+    function isValidDisplayName(name) {
+      return name is string
+        && name.size() >= 2
+        && name.size() <= 24
+        && name.matches('^[a-zA-Z0-9 _\\-]+$');
+    }
+
+    function isValidPlayerSave(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'displayName',
+          'cash',
+          'totalMoneyEarned',
+          'bestAltitude',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpackId',
+          'ownedJetpacks',
+          'equippedSuitId',
+          'selectedZoneId',
+          'claimedMilestones',
+          'dailyStreak',
+          'lastDailyClaimDate',
+          'dailyMissionDate',
+          'missions',
+          'soundMuted',
+          'musicMuted',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'displayName',
+          'cash',
+          'totalMoneyEarned',
+          'bestAltitude',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpackId',
+          'ownedJetpacks',
+          'equippedSuitId',
+          'selectedZoneId',
+          'claimedMilestones',
+          'dailyStreak',
+          'lastDailyClaimDate',
+          'dailyMissionDate',
+          'missions',
+          'soundMuted',
+          'musicMuted',
+          'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidDisplayName(data.displayName)
+        && data.cash is number && data.cash >= 0 && data.cash <= 1000000000000
+        && data.totalMoneyEarned is number && data.totalMoneyEarned >= 0 && data.totalMoneyEarned <= 1000000000000
+        && data.bestAltitude is number && data.bestAltitude >= 0 && data.bestAltitude <= 10000000
+        && data.totalFlights is number && data.totalFlights >= 0 && data.totalFlights <= 10000000
+        && data.rebirths is number && data.rebirths >= 0 && data.rebirths <= 10000
+        && isValidJetpackId(data.equippedJetpackId)
+        && data.ownedJetpacks is list
+        && data.ownedJetpacks.size() >= 1
+        && data.ownedJetpacks.size() <= 16
+        && data.ownedJetpacks[0] is string
+        && isValidSuitId(data.equippedSuitId)
+        && isValidZoneId(data.selectedZoneId)
+        && data.claimedMilestones is list
+        && data.claimedMilestones.size() <= 16
+        && (data.claimedMilestones.size() == 0 || data.claimedMilestones[0] is number)
+        && data.dailyStreak is number && data.dailyStreak >= 0 && data.dailyStreak <= 7
+        && data.lastDailyClaimDate is string && data.lastDailyClaimDate.size() <= 10
+        && data.dailyMissionDate is string && data.dailyMissionDate.size() == 10 && data.dailyMissionDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && isValidMissionsMap(data.missions)
+        && data.soundMuted is bool
+        && data.musicMuted is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'displayName',
+          'bestAltitude',
+          'totalMoneyEarned',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpack',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'displayName',
+          'bestAltitude',
+          'totalMoneyEarned',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpack',
+          'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidDisplayName(data.displayName)
+        && data.bestAltitude is number && data.bestAltitude >= 0 && data.bestAltitude <= 10000000
+        && data.totalMoneyEarned is number && data.totalMoneyEarned >= 0 && data.totalMoneyEarned <= 1000000000000
+        && data.totalFlights is number && data.totalFlights >= 0 && data.totalFlights <= 10000000
+        && data.rebirths is number && data.rebirths >= 0 && data.rebirths <= 10000
+        && isValidJetpackId(data.equippedJetpack)
+        && data.updatedAt == request.time;
+    }
+
+    // Private player saves: strictly owner-only
+    match /players/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+      allow create: if isValidId(userId) && isVerifiedOwner(userId) && isValidPlayerSave(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isValidPlayerSave(incoming(), userId)
+        && isVerifiedOwner(userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'cash',
+          'totalMoneyEarned',
+          'bestAltitude',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpackId',
+          'ownedJetpacks',
+          'equippedSuitId',
+          'selectedZoneId',
+          'claimedMilestones',
+          'dailyStreak',
+          'lastDailyClaimDate',
+          'dailyMissionDate',
+          'missions',
+          'soundMuted',
+          'musicMuted',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+    }
+
+    // Public non-PII global leaderboard (bounded list queries)
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if request.query.limit <= 50;
+      allow create: if isValidId(userId) && isVerifiedOwner(userId) && isValidLeaderboardEntry(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && isVerifiedOwner(userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'bestAltitude',
+          'totalMoneyEarned',
+          'totalFlights',
+          'rebirths',
+          'equippedJetpack',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+    }
+  }
+}
